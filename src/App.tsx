@@ -85,6 +85,7 @@ import SponsorLandingPage from './pages/public/marketing/sponsor/SponsorLandingP
 import InterviewDemo from './pages/public/marketing/interviewmarketers/InterviewDemo';
 import InterviewLandingPage from './pages/public/marketing/interviewmarketers/InterviewLandingPage';
 import InterviewHub from './pages/public/marketing/freeContest/InterviewHub';
+import DiyDemo from './pages/public/marketing/freeContest/DiyDemo';
 import AgencyDemo from './pages/public/marketing/agency/AgencyDemo';
 import AgencyLandingPage from './pages/public/marketing/agency/AgencyLandingPage';
 import BusinessOwnerDemo from './pages/public/marketing/businessOwner/BusinessOwnerDemo';
@@ -151,9 +152,11 @@ const INTERVIEW_DEMO_PATHS = ['/insights/2u'];
 const INTERVIEW_LANDING_PATHS = ['/2x'];
 // Free-marketing-contest hub (two options: free contest / DIY -> the 2u demo). Same rules as above.
 const FREE_CONTEST_PATHS = ['/insights/2f'];
+// Simplified DIY walkthrough (Start Here + Landing Page). The hub's DIY card links here.
+const DIY_PATHS = ['/insights/2d'];
 function isInterviewRoute(pathname: string): boolean {
   const p = pathname.replace(/\/+$/, '');
-  return INTERVIEW_DEMO_PATHS.includes(p) || INTERVIEW_LANDING_PATHS.includes(p) || FREE_CONTEST_PATHS.includes(p);
+  return INTERVIEW_DEMO_PATHS.includes(p) || INTERVIEW_LANDING_PATHS.includes(p) || FREE_CONTEST_PATHS.includes(p) || DIY_PATHS.includes(p);
 }
 
 // Public "agencies and multi-client operators" pages (copy of the interview set).
@@ -765,6 +768,9 @@ if (
         {FREE_CONTEST_PATHS.map(path => (
           <Route key={path} path={path} element={<InterviewHub />} />
         ))}
+        {DIY_PATHS.map(path => (
+          <Route key={path} path={path} element={<DiyDemo />} />
+        ))}
         {AGENCY_DEMO_PATHS.map(path => (
           <Route key={path} path={path} element={<AgencyDemo />} />
         ))}
@@ -822,6 +828,9 @@ if (
         ))}
         {FREE_CONTEST_PATHS.map(path => (
           <Route key={path} path={path} element={<InterviewHub />} />
+        ))}
+        {DIY_PATHS.map(path => (
+          <Route key={path} path={path} element={<DiyDemo />} />
         ))}
         {AGENCY_DEMO_PATHS.map(path => (
           <Route key={path} path={path} element={<AgencyDemo />} />

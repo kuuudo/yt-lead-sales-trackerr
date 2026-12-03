@@ -5,15 +5,15 @@
 //   1 Start Here  2 The Competition Example  3 How We Track Every Contestant
 //   4 How It Works
 // Presentation only: no Supabase, auth or user context. Videos and the
-// WhatsApp link come from freeContestConfig.ts.
+// WhatsApp / Try-free links come from freeContestConfig.ts.
 // ─────────────────────────────────────────────────────────────────────────
 
 import React, { useCallback, useState } from 'react';
 import {
-  APPLICANT_MESSAGE, COMPETITION_VIDEO_URL, INTRO_VSL_URL, TRACKING_VIDEO_URL, WHATSAPP_URL,
+  APPLICANT_MESSAGE, COMPETITION_VIDEO_URL, INTRO_VSL_URL, TRACKING_VIDEO_URL,
 } from './freeContestConfig';
 import {
-  ACCENT, INK, LINE, MONO, MUTED, SANS, SERIF, Mono, VideoFrame, buttonStyle, useDisplayFont, useIsMobile,
+  ACCENT, CtaButtons, INK, LINE, MONO, MUTED, SANS, SERIF, Mono, VideoFrame, buttonStyle, useDisplayFont, useIsMobile,
 } from './freeContestShared';
 
 type StepKey = 'start' | 'example' | 'tracking' | 'how';
@@ -148,9 +148,9 @@ function HowStep({ isMobile, onDiy }: { isMobile: boolean; onDiy: () => void }) 
         </div>
       </div>
       {isMobile && (
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ ...buttonStyle('accent'), display: 'block', marginTop: 24 }}>
-          Contact on WhatsApp →
-        </a>
+        <div style={{ marginTop: 24 }}>
+          <CtaButtons fill />
+        </div>
       )}
     </div>
   );
@@ -202,13 +202,13 @@ export default function FreeContestDemo({ onHub, onDiy }: { onHub: () => void; o
       </div>
 
       {/* Footer: Back / step indicator / Next (WhatsApp on the last step, desktop) */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: `12px ${pad}px`, paddingBottom: 'calc(12px + env(safe-area-inset-bottom, 0px))', borderTop: `1px solid ${LINE}`, background: '#fafafa', flexShrink: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: `12px ${pad}px`, paddingBottom: 'calc(12px + env(safe-area-inset-bottom, 0px))', borderTop: `1px solid ${LINE}`, background: '#fafafa', flexShrink: 0 }}>
         <button type="button" onClick={goBack} disabled={index === 0} style={{ padding: '9px 16px', borderRadius: 8, border: `1px solid ${LINE}`, background: '#fff', color: INK, fontSize: 13, fontWeight: 600, cursor: index === 0 ? 'default' : 'pointer', opacity: index === 0 ? 0.4 : 1 }}>
           ← Back
         </button>
         <Mono style={{ textAlign: 'center' }}>{isMobile ? `${index + 1} / ${STEPS.length}` : `${num} ${step.label} · ${index + 1} / ${STEPS.length}`}</Mono>
         {isLast && !isMobile ? (
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={buttonStyle('accent', true)}>Contact on WhatsApp →</a>
+          <CtaButtons compact />
         ) : (
           <button type="button" onClick={goNext} disabled={isLast} style={{ padding: '9px 16px', borderRadius: 8, border: 'none', background: ACCENT, color: '#fff', fontSize: 13, fontWeight: 700, cursor: isLast ? 'default' : 'pointer', opacity: isLast ? 0.4 : 1 }}>
             Next →

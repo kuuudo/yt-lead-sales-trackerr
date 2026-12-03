@@ -3,21 +3,21 @@
 // ─────────────────────────────────────────────────────────────────────────
 // PUBLIC, login-free entry page for companies hiring marketers. Two paths:
 //   #free → FreeContestDemo   (free marketing contest, 4 steps)
-//   #diy  → InterviewDemo     (the existing /insights/2u experience, unchanged)
-// The hash keeps the browser Back button working between the three views.
+//   DIY_PATH → DiyDemo        (simplified walkthrough, its own URL)
+// The hash keeps the browser Back button working between hub and contest.
 // Presentation only: no Supabase, auth or user context.
 // ─────────────────────────────────────────────────────────────────────────
 
 import React, { useEffect, useState } from 'react';
-import InterviewDemo from '../interviewmarketers/InterviewDemo';
 import FreeContestDemo from './FreeContestDemo';
+import { DIY_PATH } from './freeContestConfig';
 import { ACCENT, INK, MUTED, SANS, SERIF, Mono, buttonStyle, useDisplayFont } from './freeContestShared';
 
-type View = 'hub' | 'free' | 'diy';
+type View = 'hub' | 'free';
 
 function readView(): View {
   const h = window.location.hash.replace('#', '');
-  return h === 'free' || h === 'diy' ? h : 'hub';
+  return h === 'free' ? 'free' : 'hub';
 }
 
 function Point({ children, color, dot }: { children: React.ReactNode; color: string; dot: string }) {
@@ -43,8 +43,7 @@ export default function InterviewHub() {
     window.location.hash = v === 'hub' ? '' : v;
   };
 
-  if (view === 'diy') return <InterviewDemo />;
-  if (view === 'free') return <FreeContestDemo onHub={() => go('hub')} onDiy={() => go('diy')} />;
+  if (view === 'free') return <FreeContestDemo onHub={() => go('hub')} onDiy={() => window.location.assign(DIY_PATH)} />;
 
   const pad = 'clamp(20px, 4vw, 48px)';
   return (
@@ -101,7 +100,7 @@ export default function InterviewHub() {
               <Point color={INK} dot={ACCENT}>Works across nine social and content platforms</Point>
             </div>
             <div style={{ marginTop: 'auto', paddingTop: 8 }}>
-              <button type="button" onClick={() => go('diy')} style={buttonStyle('outline')}>Watch the walkthrough →</button>
+              <a href={DIY_PATH} style={buttonStyle('outline')}>Watch the walkthrough →</a>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { TRY_FREE_URL, WHATSAPP_URL } from './freeContestConfig';
 
 export const ACCENT = '#5b3df0';
 export const INK = '#15151f';
@@ -116,6 +117,21 @@ export function VideoFrame({
       {overlayTitle && <div style={{ fontFamily: SERIF, fontWeight: 800, fontSize: 'clamp(20px, 3vw, 34px)', color: '#fff', textAlign: 'center', lineHeight: 1.1 }}>{overlayTitle}</div>}
       <Mono color="#c9c9d6" style={{ textAlign: 'center' }}>{placeholderLabel}</Mono>
       {caption && <span style={{ position: 'absolute', left: 16, bottom: 12, fontSize: 12, color: '#c9c9d6' }}>{caption}</span>}
+    </div>
+  );
+}
+
+/** The two closing calls to action. Wraps onto two lines on narrow screens. */
+export function CtaButtons({ compact = false, fill = false }: { compact?: boolean; fill?: boolean }) {
+  const item = (base: React.CSSProperties): React.CSSProperties => (fill ? { ...base, flex: '1 1 220px' } : base);
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={item(buttonStyle('accent', compact))}>
+        Contact VSTRK on WhatsApp →
+      </a>
+      <a href={TRY_FREE_URL} target="_blank" rel="noopener noreferrer" style={item(buttonStyle('dark', compact))}>
+        Try VSTRK for Free →
+      </a>
     </div>
   );
 }
