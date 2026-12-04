@@ -40,8 +40,22 @@ function StartStep({ isMobile }: { isMobile: boolean }) {
     <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '5fr 7fr', gap: isMobile ? 24 : 56, alignItems: 'center' }}>
       <div>
         <Mono color={ACCENT}>Start here</Mono>
-        <Heading size={44}>Free marketing for your business. A contest to find your best hire.</Heading>
-        <p style={lead}>A 60–90 second introduction: what I will do for free, what I need from you, and what the result looks like.</p>
+        <Heading size={44}>Get Free Marketing. Find Your Next Marketing Hire.</Heading>
+        <p style={lead}>
+          We produce a free YouTube video promoting your business. Ten of your applicants compete for seven days, and you decide who, if anyone, to hire.
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 24 }}>
+          {[
+            'You’re not obligated to hire the winner.',
+            'Applicants can take part without showing their face.',
+            'All we need from you: invite your applicants.',
+          ].map((t) => (
+            <div key={t} style={{ display: 'flex', gap: 12, fontSize: 15, lineHeight: 1.45 }}>
+              <span style={{ color: ACCENT, fontWeight: 800 }}>—</span>
+              <span>{t}</span>
+            </div>
+          ))}
+        </div>
       </div>
       <VideoFrame url={INTRO_VSL_URL} title="VSTRK introduction" placeholderLabel="New VSL placeholder · 60–90 sec" caption="Founder introduction" />
     </div>

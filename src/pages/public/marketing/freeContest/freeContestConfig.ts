@@ -8,8 +8,8 @@
 
 export { INTERVIEW_DEMO_WHATSAPP_URL as WHATSAPP_URL } from '../interviewmarketers/interviewDemoConfig';
 
-/** Step 1 — new 60–90 second introduction VSL. Leave '' to show the placeholder. */
-export const INTRO_VSL_URL = '';
+/** Step 1 — 60–90 second introduction VSL. Set '' to show the placeholder instead. */
+export const INTRO_VSL_URL = 'https://youtu.be/DQc4K8nwvgU';
 
 /** Step 2 — "10 Marketers. 7 Days. 1 Business." example video. */
 export const COMPETITION_VIDEO_URL = 'https://youtu.be/LhJf-FJ5r5U?si=pxb_keoC0hoZRoWn';
