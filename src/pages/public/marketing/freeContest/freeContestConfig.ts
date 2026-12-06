@@ -12,7 +12,7 @@ export { INTERVIEW_DEMO_WHATSAPP_URL as WHATSAPP_URL } from '../interviewmarkete
 export const INTRO_VSL_URL = 'https://youtu.be/DQc4K8nwvgU';
 
 /** Step 2 — "10 Marketers. 7 Days. 1 Business." example video. */
-export const COMPETITION_VIDEO_URL = 'https://youtu.be/LhJf-FJ5r5U?si=pxb_keoC0hoZRoWn';
+export const COMPETITION_VIDEO_URL = 'https://www.youtube.com/watch?v=lNXYm68fO50';
 
 /** Step 3 — existing VSL explaining how VSTRK tracks each contestant. */
 export const TRACKING_VIDEO_URL = 'https://www.youtube.com/watch?v=nWdR0U7KD9A';
