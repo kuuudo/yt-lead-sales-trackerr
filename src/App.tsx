@@ -71,6 +71,9 @@ import Website from './pages/Website';
 import PublicPlansPage from './pages/public/WebsitePricing/PublicPlansPage';
 import FounderLifetimePage from './pages/public/WebsitePricing/FounderLifetimePage';
 import FounderThankYouPage from './pages/public/WebsitePricing/FounderThankYouPage';
+import CompetitionPage from './pages/public/competition/CompetitionPage';
+import ParticipantPortal from './pages/public/competition/ParticipantPortal';
+import AdminCompetition from './pages/public/competition/AdminCompetition';
 import AllAssetsAnalytics from './pages/AllAssetsAnalytics';
 import AllPromotionsAnalytics from './pages/AllPromotionsAnalytics';
 import AllCampaignAnalytics from './pages/AllCampaignAnalytics';
@@ -207,11 +210,21 @@ function isFounderOfferRoute(pathname: string): boolean {
   return FOUNDER_OFFER_PATHS.includes(pathname.replace(/\/+$/, '').toLowerCase());
 }
 
+// VSTRK Competition: public registration, private participant portal and admin dashboard.
+// Everything lives under /m/, is full-screen (no nav, no access gate, no overlays) and is handled by an
+// early return in MainContent, like the Founder pages. No VSTRK account is needed except for the admin page,
+// which is protected in the database (RLS + is_competition_admin()), not by this route table.
+//   /m/competition   /m/competition/portal/:token   /m/account/competition
+function isCompetitionRoute(pathname: string): boolean {
+  const p = pathname.replace(/\/+$/, '').toLowerCase();
+  return p === '/m/competition' || p.startsWith('/m/competition/portal/') || p === '/m/account/competition';
+}
+
 // Renders the top nav + viewing banner everywhere EXCEPT the relay/token
 // redirect routes, without touching in-app navigation at all.
 function AppChrome() {
   const location = useLocation();
-  if (isRelayRoute(location.pathname) || isSponsorDemoRoute(location.pathname) || isSponsorLandingRoute(location.pathname) || isInterviewRoute(location.pathname) || isAgencyRoute(location.pathname) || isBusinessOwnerRoute(location.pathname) || isBusinessHireAgencyRoute(location.pathname) || isFounderOfferRoute(location.pathname)) return null;
+  if (isRelayRoute(location.pathname) || isSponsorDemoRoute(location.pathname) || isSponsorLandingRoute(location.pathname) || isInterviewRoute(location.pathname) || isAgencyRoute(location.pathname) || isBusinessOwnerRoute(location.pathname) || isBusinessHireAgencyRoute(location.pathname) || isFounderOfferRoute(location.pathname) || isCompetitionRoute(location.pathname)) return null;
 
   return (
     <>
@@ -236,6 +249,7 @@ function ThemeSync() {
     isBusinessOwnerRoute(pathname) ||
     isBusinessHireAgencyRoute(pathname) ||
     isFounderOfferRoute(pathname) ||
+    isCompetitionRoute(pathname) ||
     pathname === VSL_1ST_PATH;
   useEffect(() => {
     applyTheme(isPublic ? null : getStoredTheme());
@@ -703,6 +717,18 @@ const access = useAccessStatus(user?.id);
       </Routes>
     );
   }
+  // VSTRK Competition pages (public, portal, admin): before the loading spinner, the access gate
+  // and the /pricing redirect, so visitors without a VSTRK account can use them.
+  if (isCompetitionRoute(pathname)) {
+    return (
+      <Routes>
+        <Route path="/m/competition" element={<CompetitionPage />} />
+        <Route path="/m/competition/portal/:token" element={<ParticipantPortal />} />
+        <Route path="/m/account/competition" element={<AdminCompetition />} />
+        <Route path="*" element={<Navigate to="/m/competition" replace />} />
+      </Routes>
+    );
+  }
   if (
   loading ||
   (access === 'loading' && !isRelayRoute(pathname) && !isAlwaysAllowed)
@@ -970,7 +996,7 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
 // Same two overlays as before, just not rendered on the founder promo pages.
 function RootOverlays() {
   const { pathname } = useLocation();
-  if (isFounderOfferRoute(pathname)) return null;
+  if (isFounderOfferRoute(pathname) || isCompetitionRoute(pathname)) return null;
   return (
     <>
       <div data-theme-lock style={{ display: 'contents' }}><OnboardingOverlay /></div>
