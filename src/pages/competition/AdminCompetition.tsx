@@ -1,5 +1,5 @@
 // src/pages/public/competition/AdminCompetition.tsx
-// PRIVATE. /m/account/competition  — signs in with the normal VSTRK login.
+// PRIVATE. /account/competition  — signs in with the normal VSTRK login.
 // The frontend check below only decides what to SHOW. Real protection is in the database:
 // RLS on every competition table + is_competition_admin() (allowlist table competition_admins).
 import React, { useCallback, useEffect, useState } from 'react';

@@ -217,7 +217,7 @@ function isFounderOfferRoute(pathname: string): boolean {
 //   /m/competition   /m/competition/portal/:token   /m/account/competition
 function isCompetitionRoute(pathname: string): boolean {
   const p = pathname.replace(/\/+$/, '').toLowerCase();
-  return p === '/m/competition' || p.startsWith('/m/competition/portal/') || p === '/m/account/competition';
+  return p === '/competition' || p.startsWith('/competition/portal/') || p === '/account/competition';
 }
 
 // Renders the top nav + viewing banner everywhere EXCEPT the relay/token
@@ -719,16 +719,16 @@ const access = useAccessStatus(user?.id);
   }
   // VSTRK Competition pages (public, portal, admin): before the loading spinner, the access gate
   // and the /pricing redirect, so visitors without a VSTRK account can use them.
-  if (isCompetitionRoute(pathname)) {
-    return (
-      <Routes>
-        <Route path="/m/competition" element={<CompetitionPage />} />
-        <Route path="/m/competition/portal/:token" element={<ParticipantPortal />} />
-        <Route path="/m/account/competition" element={<AdminCompetition />} />
-        <Route path="*" element={<Navigate to="/m/competition" replace />} />
-      </Routes>
-    );
-  }
+if (isCompetitionRoute(pathname)) {
+  return (
+    <Routes>
+      <Route path="/competition" element={<CompetitionPage />} />
+      <Route path="/competition/portal/:token" element={<ParticipantPortal />} />
+      <Route path="/account/competition" element={<AdminCompetition />} />
+      <Route path="*" element={<Navigate to="/competition" replace />} />
+    </Routes>
+  );
+}
   if (
   loading ||
   (access === 'loading' && !isRelayRoute(pathname) && !isAlwaysAllowed)
