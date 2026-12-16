@@ -103,7 +103,7 @@ function CompetitionForm({
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 rounded-xl border border-zinc-800 p-4">
-        <AdminToggle label="Published" hint="Shown on /m/competition." checked={d.is_public} onChange={(v) => set('is_public', v)} />
+        <AdminToggle label="Published" hint="Shown on /competition." checked={d.is_public} onChange={(v) => set('is_public', v)} />
         <AdminToggle label="Marketer registration open" hint="People can apply directly." checked={d.marketer_registration_open} onChange={(v) => set('marketer_registration_open', v)} />
         <AdminToggle label="Waitlist visible" hint="Show the waitlist option. Independent of how full it is." checked={d.waitlist_visible} onChange={(v) => set('waitlist_visible', v)} />
         <AdminToggle label="Waitlist enabled" hint="Accept waitlist submissions (needs visible too)." checked={d.waitlist_enabled} onChange={(v) => set('waitlist_enabled', v)} />
@@ -174,7 +174,7 @@ export default function CompetitionsTab({ bundle, reload, notify }: TabProps) {
                 <div className="text-[11px] text-zinc-400 mt-1">
                   Approved {approved} / {c.marketer_limit} · Pending {pending} · Waitlisted {waitlisted}
                 </div>
-                <div className="text-[11px] text-zinc-500 mt-1">Business: {biz ? biz.business_name : 'none assigned'} · /m/competition ({c.slug})</div>
+                <div className="text-[11px] text-zinc-500 mt-1">Business: {biz ? biz.business_name : 'none assigned'} · /competition ({c.slug})</div>
               </div>
               <button type="button" className={A.btn} onClick={() => setEditing(editing === c.id ? null : c.id)}>
                 {editing === c.id ? 'Close' : 'Edit'}

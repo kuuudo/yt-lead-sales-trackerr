@@ -1,5 +1,5 @@
 // src/pages/public/competition/ParticipantPortal.tsx
-// PUBLIC, no VSTRK account. /m/competition/portal/:token
+// PUBLIC, no VSTRK account. /competition/portal/:token
 // The token identifies ONE application (only its hash is stored). The database decides what
 // this person may see, so edits made in the admin dashboard show up the next time they open the link.
 import React, { useEffect, useState } from 'react';

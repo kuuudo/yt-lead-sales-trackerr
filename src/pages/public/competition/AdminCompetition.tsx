@@ -108,7 +108,7 @@ export default function AdminCompetition() {
       <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-white">Competition Admin</h1>
         <p className="text-xs text-zinc-500 mt-1">
-          Public page: <a className="underline" href="/m/competition" target="_blank" rel="noopener noreferrer">/m/competition</a>.
+          Public page: <a className="underline" href="/competition" target="_blank" rel="noopener noreferrer">/competition</a>.
           Everything is manual: nothing is approved or promoted automatically.
         </p>
       </header>

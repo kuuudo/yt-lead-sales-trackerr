@@ -1,5 +1,5 @@
 // src/pages/public/competition/CompetitionPage.tsx
-// PUBLIC. One URL for YouTube descriptions and bios: /m/competition
+// PUBLIC. One URL for YouTube descriptions and bios: /competition
 // Two sign-up buttons reveal their form on this same page. No VSTRK account needed.
 // Data comes only from the SECURITY DEFINER function get_competition_public_state().
 import React, { useEffect, useRef, useState } from 'react';

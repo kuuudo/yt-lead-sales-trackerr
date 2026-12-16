@@ -2,12 +2,12 @@
 // pages/public/competition/competitionConfig.ts
 // ─────────────────────────────────────────────────────────────────────────
 // Constants and shared types for the VSTRK Competition feature.
-// Everything under /m/: /m/competition, /m/competition/portal/:token, /m/account/competition
+// Everything lives at: /competition, /competition/portal/:token, /account/competition
 // ─────────────────────────────────────────────────────────────────────────
 
-export const COMPETITION_PATH = '/m/competition';
-export const PORTAL_PATH_PREFIX = '/m/competition/portal/';
-export const ADMIN_PATH = '/m/account/competition';
+export const COMPETITION_PATH = '/competition';
+export const PORTAL_PATH_PREFIX = '/competition/portal/';
+export const ADMIN_PATH = '/account/competition';
 
 export function portalUrl(token: string): string {
   return `${window.location.origin}${PORTAL_PATH_PREFIX}${token}`;
