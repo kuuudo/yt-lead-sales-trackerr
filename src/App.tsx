@@ -71,9 +71,9 @@ import Website from './pages/Website';
 import PublicPlansPage from './pages/public/WebsitePricing/PublicPlansPage';
 import FounderLifetimePage from './pages/public/WebsitePricing/FounderLifetimePage';
 import FounderThankYouPage from './pages/public/WebsitePricing/FounderThankYouPage';
-import CompetitionPage from './pages/public/competition/CompetitionPage';
-import ParticipantPortal from './pages/public/competition/ParticipantPortal';
-import AdminCompetition from './pages/public/competition/AdminCompetition';
+import CompetitionPage from './pages/competition/CompetitionPage';
+import ParticipantPortal from './pages/competition/ParticipantPortal';
+import AdminCompetition from './pages/competition/AdminCompetition';
 import AllAssetsAnalytics from './pages/AllAssetsAnalytics';
 import AllPromotionsAnalytics from './pages/AllPromotionsAnalytics';
 import AllCampaignAnalytics from './pages/AllCampaignAnalytics';
@@ -211,10 +211,10 @@ function isFounderOfferRoute(pathname: string): boolean {
 }
 
 // VSTRK Competition: public registration, private participant portal and admin dashboard.
-// Everything lives under /m/, is full-screen (no nav, no access gate, no overlays) and is handled by an
+// Everything lives under /competition and /account/competition, is full-screen (no nav, no access gate, no overlays) and is handled by an
 // early return in MainContent, like the Founder pages. No VSTRK account is needed except for the admin page,
 // which is protected in the database (RLS + is_competition_admin()), not by this route table.
-//   /m/competition   /m/competition/portal/:token   /m/account/competition
+//   /competition   /competition/portal/:token   /account/competition
 function isCompetitionRoute(pathname: string): boolean {
   const p = pathname.replace(/\/+$/, '').toLowerCase();
   return p === '/competition' || p.startsWith('/competition/portal/') || p === '/account/competition';
