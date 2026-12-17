@@ -233,6 +233,10 @@ if (trackingDomainId) {
       .eq('video_id', videoId)
       .eq('link_type', linkType);
 
+    if (!assetId) {
+      existingQuery = existingQuery.eq('campaign_id', campaignId);
+    }
+
     if (leadMagnetId) {
       existingQuery = existingQuery.eq('lead_magnet_id', leadMagnetId);
     }

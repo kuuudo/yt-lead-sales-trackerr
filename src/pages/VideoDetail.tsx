@@ -208,6 +208,10 @@ export default function VideoDetail() {
   const [showTrackContentModal, setShowTrackContentModal] = useState(false);
   const [trackPromotedAssets, setTrackPromotedAssets] = useState<PromotedAssetRow[]>([]);
   const [trackLinkTypes, setTrackLinkTypes] = useState<ManageLinkType[]>([]);
+  const [trackSelectedByCampaignId, setTrackSelectedByCampaignId] = useState<Record<string, ManageLinkType[]>>({});
+  const [trackCampaignOptions, setTrackCampaignOptions] = useState<Campaign[]>([]);
+  const [showTrackLinksModal, setShowTrackLinksModal] = useState(false);
+  const [trackLinksActiveCampaignId, setTrackLinksActiveCampaignId] = useState<string | null>(null);
   const [trackSaving, setTrackSaving] = useState(false);
   const [trackPromotionLabel, setTrackPromotionLabel] = useState<string | null>(null);
   const [showTrackAssetPicker, setShowTrackAssetPicker] = useState(false);
@@ -446,7 +450,7 @@ export default function VideoDetail() {
       // ── Redirect links ──────────────────────────────────────────────────────
       const { data: linksData } = await supabase
         .from('redirect_links')
-        .select('token, link_type, destination_url, lead_magnet_id, created_at')
+        .select('token, link_type, destination_url, lead_magnet_id, created_at, asset_id, campaign_id')
         .eq('video_id', id)
         .order('created_at', { ascending: true });
       setRedirectLinks(linksData || []);
@@ -521,7 +525,7 @@ if (effectiveOrgId && effectiveUserId) {
     if (!video || !organizationId || !user) return;
     const { data: linksData } = await supabase
       .from('redirect_links')
-      .select('token, link_type, destination_url, lead_magnet_id, created_at')
+      .select('token, link_type, destination_url, lead_magnet_id, created_at, asset_id, campaign_id')
       .eq('video_id', video.id)
       .order('created_at', { ascending: true });
     setRedirectLinks(linksData || []);
@@ -589,7 +593,16 @@ if (effectiveOrgId && effectiveUserId) {
   const openTrackContentModal = () => {
     if (!video || !campaign || isReadOnly) return;
     const available = MANAGE_LINK_TYPES.filter(t => !!campaignUrlForLinkType(campaign, t));
-    setTrackLinkTypes(available);
+    setTrackSelectedByCampaignId({ [campaign.id]: available });
+  setTrackLinksActiveCampaignId(campaign.id);
+  const orgForCampaigns = effectiveOrgId || organizationId;
+if (orgForCampaigns) {
+  supabase
+    .from('campaigns')
+    .select('*')
+    .eq('organization_id', orgForCampaigns)
+    .then(({ data }) => setTrackCampaignOptions((data as Campaign[]) || []));
+}
     setTrackPromotedAssets([]);
     setShowTrackContentModal(true);
   };
@@ -656,7 +669,8 @@ if (effectiveOrgId && effectiveUserId) {
 
   const handleTrackContentGenerate = async () => {
     if (!video || !campaign || isReadOnly) return;
-    if (trackLinkTypes.length === 0 && trackPromotedAssets.length === 0) {
+    const trackSelectedTotal = Object.values(trackSelectedByCampaignId).reduce((n, a) => n + a.length, 0);
+if (trackSelectedTotal === 0 && trackPromotedAssets.length === 0) {
       showAlert('Nothing selected', 'Choose campaign link types and/or promoted assets.', 'info');
       return;
     }
@@ -671,8 +685,12 @@ if (effectiveOrgId && effectiveUserId) {
       );
 
       // Campaign links (locked campaign destinations; reuse existing token when type exists)
-      for (const type of trackLinkTypes) {
-        const dest = campaignUrlForLinkType(campaign, type);
+const trackJobs = Object.entries(trackSelectedByCampaignId).flatMap(([cid, types]) => {
+  const c: any = cid === campaign.id ? campaign : trackCampaignOptions.find(x => x.id === cid);
+  return c ? types.map(t => ({ jobCampaign: c, jobCampaignId: cid, type: t })) : [];
+});
+for (const { jobCampaign, jobCampaignId, type } of trackJobs) {
+  const dest = campaignUrlForLinkType(jobCampaign, type);
         if (!dest) continue;
         const domainCol =
           type === 'landing_page' ? 'landing_page_tracking_domain_id'
@@ -680,10 +698,16 @@ if (effectiveOrgId && effectiveUserId) {
           : type === 'consultation' ? 'consultation_tracking_domain_id'
           : type === 'sales_call' ? 'sales_call_tracking_domain_id'
           : null;
-        const trackingDomainId = domainCol ? ((campaign as any)[domainCol] as string | null) : null;
+        const trackingDomainId = domainCol ? ((jobCampaign as any)[domainCol] as string | null) : null;
 
-        if (existingTypes.has(type)) {
-          const row = (redirectLinks || []).find((l: any) => l.link_type === type && !(l as any).asset_id);
+        const existingRow = (redirectLinks || []).find(
+  (l: any) =>
+    l.link_type === type &&
+    !(l as any).asset_id &&
+    (l.campaign_id ?? video.campaign_id) === jobCampaignId
+);
+if (existingRow) {
+          const row = existingRow;
           if (row && normalizeDest(row.destination_url) !== normalizeDest(dest)) {
             await supabase
               .from('redirect_links')
@@ -698,7 +722,7 @@ if (effectiveOrgId && effectiveUserId) {
         try {
           await createRedirectLink(
             video.id,
-            video.campaign_id,
+            jobCampaignId,
             type as RedirectLinkType,
             dest,
             appBaseUrl,
@@ -712,7 +736,7 @@ if (effectiveOrgId && effectiveUserId) {
         } catch {
           await createRedirectLink(
             video.id,
-            video.campaign_id,
+            jobCampaignId,
             type as RedirectLinkType,
             dest,
             appBaseUrl,
@@ -782,7 +806,7 @@ if (effectiveOrgId && effectiveUserId) {
       await refreshRedirectDisplay();
       const { data: linksData } = await supabase
         .from('redirect_links')
-        .select('token, link_type, destination_url, lead_magnet_id, created_at, asset_id')
+        .select('token, link_type, destination_url, lead_magnet_id, created_at, asset_id, campaign_id')
         .eq('video_id', video.id)
         .order('created_at', { ascending: true });
       setRedirectLinks(linksData || []);
@@ -825,7 +849,7 @@ if (effectiveOrgId && effectiveUserId) {
 
       const { data: linksData } = await supabase
         .from('redirect_links')
-        .select('token, link_type, destination_url, lead_magnet_id, created_at')
+        .select('token, link_type, destination_url, lead_magnet_id, created_at, asset_id, campaign_id')
         .eq('video_id', video.id)
         .order('created_at', { ascending: true });
       setRedirectLinks(linksData || []);
@@ -1376,8 +1400,21 @@ if (effectiveOrgId && effectiveUserId) {
 
               <div className="space-y-2">
                 <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Links to include</p>
+<button
+  type="button"
+  onClick={() => {
+    setTrackLinksActiveCampaignId(campaign.id);
+    setShowTrackLinksModal(true);
+  }}
+  className="w-full flex items-center justify-between border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-zinc-200 hover:border-zinc-600"
+>
+  <span>
+    {Object.values(trackSelectedByCampaignId).reduce((n, a) => n + a.length, 0)} link(s) selected
+  </span>
+  <span className="text-[10px] font-black uppercase tracking-widest text-red-500">Choose</span>
+</button>
                 <div className="space-y-1.5">
-                  {MANAGE_LINK_TYPES.filter(t => !!campaignUrlForLinkType(campaign, t)).map(t => {
+                  {false && MANAGE_LINK_TYPES.filter(t => !!campaignUrlForLinkType(campaign, t)).map(t => {
                     const checked = trackLinkTypes.includes(t);
                     const exists = (redirectLinks || []).some(
                       (l: any) => l.link_type === t && !(l as any).asset_id,
@@ -1465,6 +1502,95 @@ if (effectiveOrgId && effectiveUserId) {
             </div>
           </div>
         )}
+
+{showTrackLinksModal && campaign && (() => {
+  const byId = new Map<string, any>();
+  byId.set(campaign.id, campaign);
+  trackCampaignOptions.forEach(c => { if (!byId.has(c.id)) byId.set(c.id, c); });
+  const options = Array.from(byId.values()).filter(
+    c => !c.is_system && c.campaign_name !== 'ONLY PROMOTE ASSET'
+  );
+  const activeId = trackLinksActiveCampaignId || campaign.id;
+  const active = byId.get(activeId) || campaign;
+  const available = MANAGE_LINK_TYPES.filter(t => !!campaignUrlForLinkType(active, t));
+  const selected = trackSelectedByCampaignId[activeId] ?? [];
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-4">
+      <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl p-5 space-y-4 max-h-[85vh] overflow-y-auto">
+        <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Links to include</p>
+        <p className="text-xs text-zinc-400">
+          Choose campaign link types for this content. You can switch campaigns and select links from more than one campaign. Domains come from each Campaign owner&apos;s saved configuration — not chosen here.
+        </p>
+        <div className="space-y-1">
+          <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Campaign</label>
+          <select
+            value={activeId}
+            onChange={e => setTrackLinksActiveCampaignId(e.target.value)}
+            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-zinc-200 outline-none focus:border-red-600"
+          >
+            {options.map(c => {
+              const n = trackSelectedByCampaignId[c.id]?.length ?? 0;
+              return (
+                <option key={c.id} value={c.id}>
+                  {c.campaign_name || c.id.slice(0, 8)}
+                  {c.id === campaign.id ? ' (this video)' : ''}
+                  {n > 0 ? ` · ${n} selected` : ''}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+        <div className="space-y-2">
+          {available.length === 0 ? (
+            <p className="text-xs text-zinc-500">This campaign has no link URLs configured.</p>
+          ) : (
+            available.map(t => {
+              const checked = selected.includes(t);
+              const exists = (redirectLinks || []).some(
+                (l: any) =>
+                  l.link_type === t &&
+                  !l.asset_id &&
+                  (l.campaign_id ?? video?.campaign_id) === activeId
+              );
+              return (
+                <label
+                  key={t}
+                  className="flex items-center gap-3 border border-zinc-800 rounded-xl px-3 py-2.5 cursor-pointer hover:border-zinc-600"
+                >
+                  <input
+                    type="checkbox"
+                    className="accent-red-600"
+                    checked={checked}
+                    onChange={() =>
+                      setTrackSelectedByCampaignId(prev => {
+                        const cur = prev[activeId] ?? [];
+                        return {
+                          ...prev,
+                          [activeId]: checked ? cur.filter(x => x !== t) : [...cur, t],
+                        };
+                      })
+                    }
+                  />
+                  <span className="text-sm text-zinc-200 flex-1">{MANAGE_LINK_LABELS[t]}</span>
+                  {exists && (
+                    <span className="text-[9px] font-bold uppercase tracking-widest text-zinc-600">exists</span>
+                  )}
+                </label>
+              );
+            })
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowTrackLinksModal(false)}
+          className="w-full bg-red-600 hover:bg-red-500 text-white text-[10px] font-black uppercase tracking-widest py-2.5 rounded-xl"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  );
+})()}
 
         {showTrackAssetPicker && (effectiveOrgId || organizationId) && (
           <PromotedAssetPicker

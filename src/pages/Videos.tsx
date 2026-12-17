@@ -4863,19 +4863,8 @@ console.log(
                   {copied === v.id ? <><Check size={14} className="text-green-500" /> Copied</> : <><Link2 size={14} /> Link</>}
                 </button>
                 <button 
-                  onClick={() => {
-                    setFormData({
-                      url: v.platform_url || `https://youtube.com/watch?v=${v.youtube_video_id}`,
-                      campaign_id: v.campaign_id,
-                      objectives: v.video_goal,
-                      platform: (v.platform as Platform) || 'youtube',
-                      hasLeadMagnet: !!(v.selected_lead_magnet_ids && v.selected_lead_magnet_ids.length > 0),
-                      selectedLeadMagnets: v.selected_lead_magnet_ids || [],
-                      platformManual: true
-                    });
-setEditingVideoId(v.id);
-                    setShowAdd(true);
-                  }}
+                 onClick={() => navigate(`/videos/${v.id}`)}
+                  
                   className="h-10 px-4 rounded-xl border border-zinc-800 hover:bg-zinc-900 transition-all text-zinc-500 hover:text-white"
                   title="Edit"
                 >
