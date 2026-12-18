@@ -117,29 +117,30 @@ export default function Team() {
     );
   }
 
-  if (!customer) {
-    return (
-      <div className="max-w-lg mx-auto text-center space-y-3 py-16">
-        <Users className="mx-auto text-zinc-600" size={28} />
-        <h1 className="text-xl font-bold text-white">Team</h1>
-        <p className="text-sm text-zinc-500">
-          {error ?? 'You are not an approved Team Owner for any Customer.'}
-        </p>
-          <p className="text-sm text-zinc-500">
-          If you want, contact me on{' '}
-          <a
-            href="https://wa.me/886903919125"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-red-500 underline underline-offset-4 hover:text-red-400"
-          >
-            WhatsApp
-          </a>
-          .
-        </p>
-      </div>
-    );
-  }
+if (!customer) {
+  return (
+    <div className="max-w-lg mx-auto text-center space-y-3 py-16">
+      <Users className="mx-auto text-zinc-600" size={28} />
+      <h1 className="text-xl font-bold text-white">Team</h1>
+      <p className="text-sm text-zinc-500">
+        You don't have any customers assigned to your account yet.
+      </p>
+      <p className="text-sm text-zinc-500">
+        Interested in becoming a Team Owner or have any questions?
+        Feel free to reach out to me on{' '}
+        <a
+          href="https://wa.me/886903919125"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-red-500 underline underline-offset-4 hover:text-red-400"
+        >
+          WhatsApp
+        </a>
+        .
+      </p>
+    </div>
+  );
+}
 
   const used = members.length;
   const remaining = Math.max(0, customer.member_limit - used);
