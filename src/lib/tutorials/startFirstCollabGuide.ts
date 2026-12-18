@@ -60,6 +60,17 @@ export const startFirstCollabGuide: Tutorial = {
       route: '/marketplace/assignments/new',
       targetSelector: '[data-tutorial-id="marketplace-select-assets"]',
     },
+
+    {
+      id: 'assignment-title',
+      title: 'Name Your Assignment',
+      body:
+        'Give your Assignment a title \u2014 this is **required**, you can\u2019t create the Assignment without one.\n\nFor example: **Summer Sale Promotion**.',
+      tag: 'try-it',
+      route: '/marketplace/assignments/new',
+      targetSelector: '[data-tutorial-id="marketplace-title"]',
+    },
+
     {
       id: 'assignment-type',
       title: 'Assignment Type',

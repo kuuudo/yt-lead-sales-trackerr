@@ -12,13 +12,13 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle2, Loader2, CalendarDays } from 'lucide-react';
+import { CheckCircle2, Loader2, CalendarDays, Play } from 'lucide-react';
 import { FONT } from '../../components/onboardingFlow/OnboardingShell';
 import { createCampaign, NEW_CAMPAIGN_DEFAULTS } from '../../lib/createCampaign';
 import { useAuth } from '../../lib/auth';
 import { Link, useLocation } from 'react-router-dom';
 import { usePricingEntry } from '../../lib/usePricingEntry';
-import { Link } from 'react-router-dom';
+
 import { useHasPaidPlan } from '../../lib/useHasPaidPlan';
 import { SUPPORT_WHATSAPP_URL } from '../../lib/support';
 
@@ -101,6 +101,74 @@ function parsePrice(raw: string): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
+/* ───────────── Welcome header + video (shown inside CampaignModal) ───────────── */
+
+const WELCOME_VIDEO_ID = 'DMJMyYAQKfU';
+const WELCOME_GIF_MS = 11520; // the GIF is 5.76 s per loop, so 2 loops
+
+/** Animated logo for two loops, then the still logo.png in the same spot. */
+function WelcomeHeader() {
+  const [showGif, setShowGif] = useState(true);
+
+  useEffect(() => {
+    new Image().src = '/favicon/logo.png'; // preload so the swap never flashes
+    const t = window.setTimeout(() => setShowGif(false), WELCOME_GIF_MS);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  return (
+    <div className="flex items-center gap-3">
+      <img
+        src={showGif ? '/favicon/welcome_vstrk.gif' : '/favicon/logo.png'}
+        alt=""
+        width={56}
+        height={56}
+        className="h-14 w-14 shrink-0 rounded-xl"
+      />
+      <p className="text-[22px] font-extrabold leading-[1.05] tracking-[-0.03em]" style={FONT.display}>
+        Welcome to
+        <br />
+        VSTRK
+      </p>
+    </div>
+  );
+}
+
+/** Thumbnail first; the YouTube player only loads when clicked. Watching is optional. */
+function WelcomeVideo() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div className="relative mb-6 mt-4 aspect-video w-full overflow-hidden rounded-xl bg-[#14121F]">
+      {playing ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${WELCOME_VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
+          title="Welcome to VSTRK"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          aria-label="Play the welcome video"
+          className="group absolute inset-0 grid place-items-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3DF5]/30"
+        >
+          <img
+            src={`https://i.ytimg.com/vi/${WELCOME_VIDEO_ID}/hqdefault.jpg`}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[#5B3DF5] text-white shadow-[0_12px_28px_-10px_rgba(91,61,245,0.7)] transition group-hover:bg-[#4A2FE0]">
+            <Play size={22} fill="currentColor" aria-hidden />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+
 /* ───────────── Stage 1 · Create the first campaign ───────────── */
 
 export function CampaignModal({
@@ -153,6 +221,8 @@ export function CampaignModal({
 
   return (
     <ModalFrame label="Set up your first campaign">
+      <WelcomeHeader />
+      <WelcomeVideo />
       <Heading
         eyebrow="Quick setup"
         title="You’re in. Let’s set you up."

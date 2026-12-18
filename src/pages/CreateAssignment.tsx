@@ -547,6 +547,7 @@ export default function CreateAssignment() {
         </label>
         <input
           value={title}
+          data-tutorial-id="marketplace-title"
           onChange={e => setTitle(e.target.value)}
           placeholder="e.g. Summer Sale Promotion"
           className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 text-sm mb-5"
