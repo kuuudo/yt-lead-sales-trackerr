@@ -135,14 +135,14 @@ function WelcomeHeader() {
 }
 
 /** Thumbnail first; the YouTube player only loads when clicked. Watching is optional. */
-function WelcomeVideo() {
+function WelcomeVideo({ videoId = WELCOME_VIDEO_ID, title = 'Welcome to VSTRK', className = 'mb-6 mt-4' }: { videoId?: string; title?: string; className?: string }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="relative mb-6 mt-4 aspect-video w-full overflow-hidden rounded-xl bg-[#14121F]">
+    <div className={`relative aspect-video w-full overflow-hidden rounded-xl bg-[#14121F] ${className}`}>
       {playing ? (
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${WELCOME_VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
-          title="Welcome to VSTRK"
+          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+          title={title}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           className="absolute inset-0 h-full w-full border-0"
@@ -151,11 +151,11 @@ function WelcomeVideo() {
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label="Play the welcome video"
+          aria-label={`Play video: ${title}`}
           className="group absolute inset-0 grid place-items-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3DF5]/30"
         >
           <img
-            src={`https://i.ytimg.com/vi/${WELCOME_VIDEO_ID}/hqdefault.jpg`}
+            src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -341,6 +341,10 @@ export function FinishModal({ onFinish }: { onFinish: () => Promise<void> }) {
         <p className="mt-1.5 text-[14px] leading-snug text-[#14121F]">
           Track revenue, newsletter signups, sales calls and consultations.
         </p>
+        <p className="mt-3 text-[14px] font-semibold leading-snug text-[#14121F]">
+          Watch this video to see how VSTRK works.
+        </p>
+        <WelcomeVideo videoId="nd09rfi8aFk" title="How VSTRK works" className="mt-2" />
       </div>
 
 

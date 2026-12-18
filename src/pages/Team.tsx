@@ -125,6 +125,18 @@ export default function Team() {
         <p className="text-sm text-zinc-500">
           {error ?? 'You are not an approved Team Owner for any Customer.'}
         </p>
+          <p className="text-sm text-zinc-500">
+          If you want, contact me on{' '}
+          <a
+            href="https://wa.me/886903919125"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-red-500 underline underline-offset-4 hover:text-red-400"
+          >
+            WhatsApp
+          </a>
+          .
+        </p>
       </div>
     );
   }
