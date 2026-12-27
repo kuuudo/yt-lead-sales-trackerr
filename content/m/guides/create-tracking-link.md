@@ -100,7 +100,7 @@ One per placement. That means one per post, video, email or partner, since each 
 
 ## From tracking link to revenue with VSTRK
 
-VSTRK is pronounced "views track". It gives each post, video or partner its own tracking link, including on your own tracking domain such as go.yourdomain.com/1234, and then follows the clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch. See [partner tracking links](/m/features/partner-tracking-links/) for how per-person links work.
+VSTRK gives each post, video or partner its own tracking link, including on your own tracking domain such as go.yourdomain.com/1234, and then follows the clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch. See [partner tracking links](/m/features/partner-tracking-links/) for how per-person links work.
 
 Views and watch time still come from each platform's own analytics. VSTRK covers what happens after the click.
 

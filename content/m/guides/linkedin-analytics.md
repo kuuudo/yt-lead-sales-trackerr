@@ -103,7 +103,7 @@ LinkedIn's click figure may include more than link clicks, and people can tap a 
 
 ## From LinkedIn posts to revenue with VSTRK
 
-VSTRK is pronounced "views track". It gives each post, video or partner its own tracking link, including on your own tracking domain such as go.yourdomain.com/1234, then follows clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
+VSTRK gives each post, video or partner its own tracking link, including on your own tracking domain such as go.yourdomain.com/1234, then follows clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
 
 Views and watch time still come from each platform's own analytics, including LinkedIn's. VSTRK covers what happens after the click.
 

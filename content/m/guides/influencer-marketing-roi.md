@@ -92,7 +92,7 @@ Choose a window, such as 14 or 30 days, and apply it to every creator. Anything 
 
 ## From influencer ROI to revenue with VSTRK
 
-VSTRK is pronounced "views track". It gives each creator, post or partner their own tracking link, then follows clicks through to leads, calls, purchases and Stripe revenue, so you can see revenue by creator and calculate ROI against what you paid. [Partner tracking links](/m/features/partner-tracking-links/) explains how per-person links work across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
+VSTRK gives each creator, post or partner their own tracking link, then follows clicks through to leads, calls, purchases and Stripe revenue, so you can see revenue by creator and calculate ROI against what you paid. [Partner tracking links](/m/features/partner-tracking-links/) explains how per-person links work across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
 
 Views and watch time still come from each platform's own analytics. VSTRK covers what happens after the click.
 

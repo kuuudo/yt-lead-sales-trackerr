@@ -90,7 +90,7 @@ Not for link click tracking. Creating a tracking link and sharing it needs no co
 
 ## From click tracking to revenue with VSTRK
 
-VSTRK is pronounced "views track". It gives each post, video or partner its own tracking link, including on your own tracking domain such as go.yourdomain.com/1234, then follows those clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
+VSTRK gives each post, video or partner its own tracking link, including on your own tracking domain such as go.yourdomain.com/1234, then follows those clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
 
 Views and watch time still come from each platform's own analytics. VSTRK covers what happens after the click, so you can see which content earned money and not just attention.
 

@@ -111,7 +111,7 @@ Some tools offer custom domains on free plans and some limit them to paid plans.
 
 ## From branded links to revenue with VSTRK
 
-VSTRK is pronounced "views track". It supports custom tracking domains, such as go.yourdomain.com/1234, and gives each post, video or partner its own tracking link. It then follows those clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
+VSTRK supports custom tracking domains, such as go.yourdomain.com/1234, and gives each post, video or partner its own tracking link. It then follows those clicks through to leads, calls, purchases and Stripe revenue. It works across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch.
 
 Views and watch time still come from each platform's own analytics. VSTRK covers what happens after the click.
 
