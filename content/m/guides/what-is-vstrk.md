@@ -1,28 +1,16 @@
 ---
-title: "VSTRK (Pronounced \"Views Track\"): What It Is and How It Works"
-seo_title: "VSTRK (Views Track): What It Is and How It Works"
-description: "VSTRK is pronounced \"views track\". See what the app does, which platforms it tracks, how it ties content to leads and Stripe revenue, and its pricing."
+title: "What Is VSTRK and How Does It Work?"
+seo_title: "What Is VSTRK? Features, Platforms and Pricing"
+description: "See what VSTRK does, which platforms it tracks, how it ties content to leads and Stripe revenue, and its pricing."
 status: published
 date: 2026-12-07
+updated: 2026-12-27
 primary_keyword: "vstrk"
-card_summary: "VSTRK is pronounced \"views track\". What the app does, which platforms it covers, how it connects content to revenue, and what it costs."
+card_summary: "What VSTRK does, which platforms it covers, how it connects content to revenue, and what it costs."
 related: ["features/partner-tracking-links", "guides/utm-tracking-guide", "guides/track-youtube-video-to-revenue"]
 ---
 
-VSTRK is pronounced "views track". It is a tracking app that connects the content you post to the leads, calls, purchases and Stripe revenue it produces. If you searched for "vs track", "views track" or "VS Track" and landed here, this page explains what VSTRK is, how to spell it, and what it does.
-
-## How to spell VSTRK
-
-The name is written **VSTRK**: V, S, T, R, K, with no vowels. People say it as "views track", and many type it the way it sounds. You may see it written as:
-
-- VSTRK
-- vs track
-- views track
-- VS Track
-
-They all refer to the same app when the search is about tracking content to sales. The official site is [vstrk.com](https://www.vstrk.com).
-
-Some other products have similar-sounding names, such as fleet-tracking software called VTrack and the "V-Tracks" feature on Roland recording equipment. VSTRK is not related to either.
+VSTRK is a tracking app that connects the content you post to the leads, calls, purchases and Stripe revenue it produces.
 
 ## What VSTRK does
 
@@ -73,14 +61,6 @@ You can use them together. Views tell you what people watched, and VSTRK tells y
 VSTRK costs $15 USD per week. There is a 3-day free trial, so you can set up tracking links and see the results before you pay. You can [start a free trial](/start).
 
 ## VSTRK FAQ
-
-### How do you pronounce VSTRK?
-
-"Views track."
-
-### Is "vs track" the same as VSTRK?
-
-Yes, if you are looking for the app that tracks content to leads and revenue. "vs track" is a common way to type the name the way it sounds.
 
 ### What does VSTRK do?
 
