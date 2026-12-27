@@ -38,30 +38,6 @@ const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace'
 const SANS = '"Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif'
 const CTA_HREF = '/start' // every "Start tracking" button goes to the onboarding flow
 
-/* Brand structured data. VSTRK is pronounced "views track", so people also type "views track" / "vs track". */
-const BRAND_JSONLD = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://www.vstrk.com/#organization',
-      name: 'VSTRK',
-      alternateName: ['Views Track', 'vs track'],
-      url: 'https://www.vstrk.com/',
-      logo: 'https://www.vstrk.com/favicon/logo.png',
-      description: 'VSTRK (pronounced "views track") tracks content across Instagram, X, YouTube, LinkedIn, Facebook, Reddit, TikTok, Threads and Twitch to leads, calls, purchases and Stripe revenue.',
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://www.vstrk.com/#website',
-      name: 'VSTRK',
-      alternateName: ['Views Track', 'vs track'],
-      url: 'https://www.vstrk.com/',
-      publisher: { '@id': 'https://www.vstrk.com/#organization' },
-    },
-  ],
-}
-
 const mono = (color = C.mut, size = 11): React.CSSProperties => ({
   fontFamily: MONO, fontSize: size, color, letterSpacing: '0.12em', textTransform: 'uppercase',
 })
@@ -730,16 +706,6 @@ export default function Website() {
     }
   }, [])
 
-  // Adds the brand structured data while the landing page is mounted, removes it on leave.
-  useEffect(() => {
-    const el = document.createElement('script')
-    el.type = 'application/ld+json'
-    el.id = 'vstrk-brand-jsonld'
-    el.text = JSON.stringify(BRAND_JSONLD)
-    document.head.appendChild(el)
-    return () => { el.remove() }
-  }, [])
-
   // "/" and "/website" show the same landing page, so both point search engines at "/".
   // Set per page (not in index.html) because index.html is shared by every route in the app.
   useEffect(() => {
@@ -792,7 +758,6 @@ export default function Website() {
             <div style={{ display: 'inline-block', padding: '7px 14px', borderRadius: 999, background: C.tint, color: C.lp, fontSize: 13, fontWeight: 600, letterSpacing: '0.06em' }}>CONTENT → CONVERSIONS → REVENUE</div>
             <HeroHeadline />
             <p style={{ fontSize: 18, color: C.mut, margin: '20px 0 0', maxWidth: 520, lineHeight: 1.6 }}>Track content across 9 platforms, discover which videos and posts drive leads and sales across complex, multi-platform customer journeys, and let others promote your content, products, or offers through unique tracking links while measuring the results they generate.</p>
-            <p style={{ fontSize: 14, color: C.dim, margin: '10px 0 0' }}>VSTRK is pronounced “views track”.</p>
             
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
               <a href={CTA_HREF} style={{ padding: '15px 26px', borderRadius: 12, background: C.purple, color: '#fff', fontSize: 16, fontWeight: 700, textDecoration: 'none' }}>Start tracking →</a>
@@ -976,7 +941,7 @@ export default function Website() {
         </section>
 
         <footer style={{ marginTop: 72, paddingTop: 24, borderTop: `1px solid ${C.line}`, textAlign: 'center', fontSize: 14, color: C.mut }}>
-          <div style={{ marginBottom: 10 }}>VSTRK (pronounced “views track”) tracks content to leads, calls, purchases and Stripe revenue.</div>
+          <div style={{ marginBottom: 10 }}>VSTRK tracks content to leads, calls, purchases and Stripe revenue.</div>
           <nav aria-label="Footer" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 20px' }}>
             {[
               ['/m/', 'Guides'],
